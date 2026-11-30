@@ -1,0 +1,52 @@
+{
+  "name": "liarliar",
+  "version": "0.2.1",
+  "description": "Docs that can't lie about the code, even with ten agents editing it.",
+  "license": "Apache-2.0",
+  "author": "Pidgeon <hi@pidgeon.fyi>",
+  "homepage": "https://github.com/pidgeon-fyi/liarliar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pidgeon-fyi/liarliar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pidgeon-fyi/liarliar/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "liarliar": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run",
+    "prepublishOnly": "pnpm build && pnpm check"
+  },
+  "dependencies": {
+    "jiti": "^2.7.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

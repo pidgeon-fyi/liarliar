@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      # The example's docs lie on purpose: liarliar must find exactly its four lies.
+      - run: cd examples/shop && test "$(node ../../dist/cli.js check --json | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0)).findings.filter(f=>f.severity==='error').length))")" = 4
